@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-emergency-plan-hero-en-dark.webp">
-  <img src="docs/assets/dsh-emergency-plan-hero-en-light.webp" width="100%" alt="Banner do dsh-emergency-plan: à direita, a lista de elementos 7.1-7.4 do plano especial frente aos títulos do material: 7.1 e 7.2 com corpo, 7.3 só título, 7.4 não encontrado, cada linha com sua página; abaixo, o teto de gravidade por tipo de fundamento">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-light.webp" width="100%" alt="Banner do dsh-emergency-plan: à direita, a lista de elementos 7.1-7.4 do plano especial frente aos títulos do material: 7.1 e 7.2 com corpo, 7.3 só título, 7.4 não encontrado, cada linha com sua página; abaixo, o teto de gravidade por tipo de fundamento">
 </picture>
 
 # dsh-emergency-plan
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-emergency-plan
 `dsh-emergency-plan` lê um plano de emergência —a sua árvore de secções, títulos, números de página e texto— e aplica um pacote de regras versionado ao tipo de plano declarado pelo material (abrangente, especial ou de atuação no local), verificando a completude dos elementos: quais estão presentes, quais faltam, quais aparecem apenas como título sem texto por baixo e onde se situa cada um —por página quando o material traz números de página e por linha caso contrário. Cada achado indica a cláusula de onde vem e se essa cláusula é um requisito direto, um princípio ou uma configuração local; uma verificação que não pôde correr di-lo em `skipped` em vez de passar em silêncio. Apenas enumera diferenças literais entre o material e as cláusulas citadas: não julga a qualidade do conteúdo, o cumprimento nem a responsabilidade. Corre localmente: sem rede, sem chamadas ao modelo e sem alterar o original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-emergency-plan-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-emergency-plan-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-emergency-plan: a lista de elementos EP-001 frente à árvore de seções do material, com o emparelhamento em três passos (igualdade, contenção, distância de edição); cada linha termina numa disposição e a bancada se bifurca em issues[] e skipped[]; as verificações EP-002 a EP-009 informam seu estado na mesma passagem">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-emergency-plan: a lista de elementos EP-001 frente à árvore de seções do material, com o emparelhamento em três passos (igualdade, contenção, distância de edição); cada linha termina numa disposição e a bancada se bifurca em issues[] e skipped[]; as verificações EP-002 a EP-009 informam seu estado na mesma passagem">
 </picture>
 
-![dsh-emergency-plan: execução real de terminal](docs/assets/dsh-emergency-plan-demo.gif)
+![dsh-emergency-plan: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

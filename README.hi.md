@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-emergency-plan-hero-en-dark.webp">
-  <img src="docs/assets/dsh-emergency-plan-hero-en-light.webp" width="100%" alt="dsh-emergency-plan बैनर: दाईं ओर विशेष योजना की तत्व-सूची 7.1-7.4 सामग्री के शीर्षकों के सामने - 7.1 और 7.2 में पाठ है, 7.3 केवल शीर्षक है, 7.4 नहीं मिला, हर पंक्ति पर पृष्ठ; नीचे नौ नियमों की आधार-श्रेणी की सीमा">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-light.webp" width="100%" alt="dsh-emergency-plan बैनर: दाईं ओर विशेष योजना की तत्व-सूची 7.1-7.4 सामग्री के शीर्षकों के सामने - 7.1 और 7.2 में पाठ है, 7.3 केवल शीर्षक है, 7.4 नहीं मिला, हर पंक्ति पर पृष्ठ; नीचे नौ नियमों की आधार-श्रेणी की सीमा">
 </picture>
 
 # dsh-emergency-plan
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-emergency-plan
 `dsh-emergency-plan` एक आपातकालीन योजना —उसका अनुच्छेद-वृक्ष, शीर्षक, पृष्ठ-संख्याएँ और मूल पाठ— पढ़ता है और सामग्री में घोषित योजना-प्रकार (समग्र, विशेष या स्थल-प्रबंधन) पर संस्करणबद्ध नियम-पैक लागू करके उसकी तत्व-पूर्णता जाँचता है: कौन-से तत्व मौजूद हैं, कौन-से अनुपस्थित हैं, कौन-से केवल शीर्षक के रूप में हैं और उनके नीचे कोई पाठ नहीं है, और हर एक कहाँ स्थित है — जहाँ सामग्री में पृष्ठ-संख्याएँ हैं वहाँ पृष्ठ से, अन्यथा पंक्ति से। हर निष्कर्ष उस खंड का उल्लेख करता है जिससे वह आया और बताता है कि वह खंड सीधा अनिवार्यता है, सिद्धांत है या स्थानीय विन्यास; जो जाँच चल नहीं सकी वह चुपचाप पास होने के बजाय `skipped` में बताती है। यह केवल सामग्री और उद्धृत खंडों के बीच शाब्दिक अंतर गिनाता है: सामग्री की गुणवत्ता, अनुपालन या उत्तरदायित्व पर निर्णय नहीं देता। पूरी तरह स्थानीय चलता है: कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, और मूल सामग्री कभी नहीं बदलती।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-emergency-plan-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-emergency-plan-flow-v5-light.svg" width="100%" alt="dsh-emergency-plan संरचना: EP-001 तत्व-सूची सामग्री के अनुच्छेद-वृक्ष के सामने पंक्ति-दर-पंक्ति; शीर्षक मिलान तीन चरणों में (समानता, समावेश, संपादन दूरी); हर पंक्ति का निष्कर्ष issues[] और skipped[] में बँटता है; EP-002 से EP-009 उसी पास में अपनी स्थिति बताते हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-flow-v5-light.svg" width="100%" alt="dsh-emergency-plan संरचना: EP-001 तत्व-सूची सामग्री के अनुच्छेद-वृक्ष के सामने पंक्ति-दर-पंक्ति; शीर्षक मिलान तीन चरणों में (समानता, समावेश, संपादन दूरी); हर पंक्ति का निष्कर्ष issues[] और skipped[] में बँटता है; EP-002 से EP-009 उसी पास में अपनी स्थिति बताते हैं">
 </picture>
 
-![dsh-emergency-plan का असली टर्मिनल रन](docs/assets/dsh-emergency-plan-demo.gif)
+![dsh-emergency-plan का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
