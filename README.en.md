@@ -7,13 +7,13 @@
 
 # dsh-emergency-plan
 
-Current version `0.2.13`.
+Current version `0.2.14`.
 
 **Check an emergency plan's element completeness clause by clause, and locate every difference by page or line — the judgement stays with the reviewer.**
 
 A DeepSeek Harness checker for safety managers and plan writers: it reads one plan's section tree, headings, page numbers and body text, applies a versioned rule pack for the plan type the material declares, and reports what is missing, what is empty, and where it sits.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

@@ -11,7 +11,9 @@
 
 Um verificador do DeepSeek Harness para responsáveis de segurança e redatores de planos: lê a árvore de secções, os títulos, as páginas e o corpo de um plano, aplica um pacote de regras versionado ao tipo de plano declarado e mostra o que falta, o que está vazio e onde está.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificação: DeepSeek Harness.
+
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

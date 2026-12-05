@@ -7,13 +7,13 @@
 
 # dsh-emergency-plan
 
-当前版本 `0.2.13`。
+当前版本 `0.2.14`。
 
 **逐条核对应急预案的要素齐备性，把每条差异定位到页或行——结论留给审核人。**
 
 面向安全管理员与预案编制人的 DeepSeek Harness 检查插件：读入一份预案的章节树、标题、页码与正文，按材料声明的预案类型套用版本化规则库，报出缺什么、哪里空、在哪儿。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
