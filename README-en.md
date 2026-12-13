@@ -7,7 +7,7 @@
 
 # dsh-emergency-plan
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Check an emergency plan's element completeness clause by clause, and locate every difference by page or line — the judgement stays with the reviewer.**
 
@@ -47,9 +47,9 @@ dsh plugin --profile <name> add dsh-emergency-plan
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-flow-v5-light.svg" width="100%" alt="dsh-emergency-plan structure: the EP-001 element list laid row by row against the material's section tree; headings are matched by normalized equality, containment and edit distance; each row ends in a disposition, and the bench forks into issues[] and skipped[]; the cross-cutting checks EP-002 to EP-009 report their state in the same pass">
 </picture>
 
-![dsh-emergency-plan: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
+![dsh-emergency-plan: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 

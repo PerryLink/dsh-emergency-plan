@@ -45,9 +45,9 @@ dsh plugin --profile <name> add dsh-emergency-plan
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-flow-v5-light.svg" width="100%" alt="dsh-emergency-plan संरचना: EP-001 तत्व-सूची सामग्री के अनुच्छेद-वृक्ष के सामने पंक्ति-दर-पंक्ति; शीर्षक मिलान तीन चरणों में (समानता, समावेश, संपादन दूरी); हर पंक्ति का निष्कर्ष issues[] और skipped[] में बँटता है; EP-002 से EP-009 उसी पास में अपनी स्थिति बताते हैं">
 </picture>
 
-![dsh-emergency-plan का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
+![dsh-emergency-plan का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

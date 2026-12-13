@@ -45,9 +45,9 @@ dsh plugin --profile <name> add dsh-emergency-plan
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-flow-v5-light.svg" width="100%" alt="Estructura de dsh-emergency-plan: la lista de elementos EP-001 frente al árbol de secciones del material, con el emparejamiento en tres pasos (igualdad, contención, distancia de edición); cada fila termina en una disposición y el banco se bifurca en issues[] y skipped[]; las comprobaciones EP-002 a EP-009 indican su estado en la misma pasada">
 </picture>
 
-![dsh-emergency-plan: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
+![dsh-emergency-plan: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 

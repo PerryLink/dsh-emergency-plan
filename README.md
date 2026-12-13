@@ -7,7 +7,7 @@
 
 # dsh-emergency-plan
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **逐条核对应急预案的要素齐备性，把每条差异定位到页或行——结论留给审核人。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-emergency-plan
 
 ## 它是什么
 
-![dsh-emergency-plan 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
+![dsh-emergency-plan 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-emergency-plan` 读取一份应急预案——章节树、标题、页码与正文——按材料声明的预案类型（综合应急预案 / 专项应急预案 / 现场处置方案）套用版本化规则库，核对这份预案的要素齐备性：哪些要素已出现、哪些缺失、哪些只有标题而标题之下没有正文，以及各要素在材料里的位置——材料带页码时按页定位，否则按行号定位。每条差异都写出所依据的条款，并标明该条款是直接规定、原则性推论还是本机构配置；无法执行的检查会在 `skipped` 中说明，而不是静默通过。它只列材料与所引条款之间的字面差异，不判断内容写得好不好，也不作出合规、责任或安全定性。纯本地运行：不联网、不调用模型、不改原件。
 
