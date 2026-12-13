@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-light.webp" width="100%" alt="Banner do dsh-emergency-plan: à direita, a lista de elementos 7.1-7.4 do plano especial frente aos títulos do material: 7.1 e 7.2 com corpo, 7.3 só título, 7.4 não encontrado, cada linha com sua página; abaixo, o teto de gravidade por tipo de fundamento">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-emergency-plan: a chamada emergency_plan expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>emergency_plan</code> — o caminho absoluto do plano de amostra como entrada e o relatório Markdown real da ferramenta como saída (o aviso EP-001 pelo elemento 处置措施 ausente, mais as 8 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-emergency-plan
+
+Versão atual `0.2.19`。
 
 **Verifica elemento a elemento a completude de um plano de emergência e localiza cada diferença por página ou linha — a decisão fica com quem revisa.**
 
@@ -376,6 +377,8 @@ Estrutura do diretório:
 | `tests/` | vitest; cada regra tem um fixture compliant / violating |
 | `samples/quickstart/` | amostra de início rápido e saída esperada |
 | `cordis.patch.yml` | declaração da linha do bundle |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para o hero localizado e um SVG escrito à mão para a figura de estrutura) e podem ser repetidas:
 

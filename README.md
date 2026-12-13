@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-zh-light.webp" width="100%" alt="dsh-emergency-plan 横幅：右侧把专项应急预案的要素清单 7.1~7.4 逐行对到材料章节上——7.1 与 7.2 有正文，7.3 只有标题，7.4 未找到，每行标出页码；下方是 9 条规则的依据类型封顶">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="dsh-emergency-plan 真实工具结果卡片：DeepSeek Harness Web UI 中 emergency_plan 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>emergency_plan</code> 工具结果的真实渲染——输入为样例预案的绝对路径，输出为工具真实返回的 Markdown 核对报告（EP-001 缺「处置措施」的 warn 发现，另列 8 项未执行检查）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-emergency-plan
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **逐条核对应急预案的要素齐备性，把每条差异定位到页或行——结论留给审核人。**
 
@@ -358,6 +357,8 @@ pnpm pack
 | `tests/` | vitest；每条规则一对 compliant / violating fixture |
 | `samples/quickstart/` | 试跑样例与期望输出 |
 | `cordis.patch.yml` | bundle 行声明 |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画本地化 hero、手写 SVG 画结构图），可重复执行：
 

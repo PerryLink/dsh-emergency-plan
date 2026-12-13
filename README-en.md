@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-light.webp" width="100%" alt="dsh-emergency-plan banner: on the right, the special plan's element list 7.1-7.4 laid against the section headings - 7.1 and 7.2 carry body text, 7.3 is a heading only, 7.4 is not found, each row with its page; below, the evidence-kind ceiling of the nine rules">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="dsh-emergency-plan real tool-result card: the emergency_plan call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>emergency_plan</code> tool result — the absolute path of the sample plan as input and the tool's genuine Markdown check report as output (the EP-001 warn for the missing 处置措施 element, plus the 8 checks that were not run). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-emergency-plan
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check an emergency plan's element completeness clause by clause, and locate every difference by page or line — the judgement stays with the reviewer.**
 
@@ -386,6 +385,8 @@ Directory layout:
 | `tests/` | vitest; every rule has a paired compliant / violating fixture |
 | `samples/quickstart/` | the quickstart sample and its expected output |
 | `cordis.patch.yml` | bundle row declaration |
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the localized hero, a hand-written SVG for the structure figure) and are safe to re-run:
 

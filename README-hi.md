@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-hero-en-light.webp" width="100%" alt="dsh-emergency-plan बैनर: दाईं ओर विशेष योजना की तत्व-सूची 7.1-7.4 सामग्री के शीर्षकों के सामने - 7.1 और 7.2 में पाठ है, 7.3 केवल शीर्षक है, 7.4 नहीं मिला, हर पंक्ति पर पृष्ठ; नीचे नौ नियमों की आधार-श्रेणी की सीमा">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="dsh-emergency-plan का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में emergency_plan कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>emergency_plan</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना योजना का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (गुम तत्व 处置措施 के लिए EP-001 warn, साथ में 8 ऐसी जाँचें जो नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-emergency-plan
+
+वर्तमान संस्करण `0.2.19`。
 
 **आपातकालीन योजना की तत्व-पूर्णता की एक-एक करके जाँच करें और हर अंतर को पृष्ठ या पंक्ति तक पहुँचाएँ — अंतिम निर्णय समीक्षक का।**
 
@@ -375,6 +376,8 @@ pnpm pack
 | `tests/` | vitest; हर नियम के लिए compliant / violating फ़िक्स्चर |
 | `samples/quickstart/` | क्विकस्टार्ट नमूना और अपेक्षित आउटपुट |
 | `cordis.patch.yml` | बंडल पंक्ति घोषणा |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (स्थानीयकृत hero के लिए Pillow और संरचना-आरेख के लिए हाथ से लिखा SVG) से प्रोग्रामेटिक रूप से बनती हैं और दोबारा चलाई जा सकती हैं:
 
