@@ -303,7 +303,7 @@ Una función pura sobre un solo recorrido del árbol de secciones; el paquete ti
 - **`EP-005` no informa de orden.** Las secciones no llevan ni `page` ni `line`, así que no hay nada por lo que ordenar; la regla lo dice en `skipped`.
 - **`EP-006` se queja de páginas en un plan que no las tiene.** Esa es la función de la regla, y es `info`: te está diciendo que el informe solo puede citar números de línea. Baja `minPageRatio` o ignóralo.
 - **El complemento se instala pero la herramienta no aparece.** Comprueba que `main` resuelve a `lib/index.mjs` y que `pnpm run build` lo generó; un `main` incorrecto hace que el cargador omita la entrada en silencio.
-- **`dsh plugin add` rechaza el paquete como incompatible.** El rango de peers cubre `0.1.x` y `0.2.x`; si tu runtime queda fuera, concede una exención explícita: `dsh plugin --profile <name> allow-version dsh-emergency-plan@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` rechaza el paquete como incompatible.** El rango de peers cubre `0.1.x` y `0.2.x`; si tu runtime queda fuera, concede una exención explícita: `dsh plugin --profile <name> allow-version dsh-emergency-plan@<version> --dsh-version <runtime> --accept-risk`
 - **`check` informa `manifest-peers` como fallo.** El comprobador estático compara con un rango de peers codificado que es anterior a la línea 0.2. El runtime aplica la compatibilidad al instalar, así que el rango declarado es el correcto; es un problema conocido de `dsh-plugin-dev`.
 
 ## Límites de seguridad y limitaciones conocidas

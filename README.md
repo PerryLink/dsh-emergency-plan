@@ -283,7 +283,7 @@ sections:
 - **`EP-005` 不报顺序问题。** 章节既没有 `page` 也没有 `line`，没有可排序的依据，规则会在 `skipped` 里说明。
 - **`EP-006` 对没有页码的预案提意见。** 这正是该规则的作用，且它是 `info`：它在告诉你报告只能引用行号。调低 `minPageRatio` 或忽略即可。
 - **插件装上了但工具不出现。** 确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 已生成该文件；`main` 写错会让加载器静默跳过该条目。
-- **`dsh plugin add` 报版本不兼容。** 对等范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-emergency-plan@0.1.0 --dsh-version <runtime> --accept-risk`。
+- **`dsh plugin add` 报版本不兼容。** 对等范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-emergency-plan@<version> --dsh-version <runtime> --accept-risk`。
 - **`check` 报 `manifest-peers` 失败。** 静态检查器比对的是一份早于 0.2 世代的硬编码对等范围；安装期的对等校验以运行时为准，声明的范围才是正确的。这是 `dsh-plugin-dev` 的已知上游问题。
 
 ## 安全边界与已知限制

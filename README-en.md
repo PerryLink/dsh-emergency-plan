@@ -311,7 +311,7 @@ A pure function over one pass of the section tree; the pack has 9 rules, with no
 - **`EP-005` reports nothing about order.** The sections carry neither `page` nor `line`, so there is nothing to order by; the rule says so in `skipped`.
 - **`EP-006` complains about page numbers on a plan that has none.** That is the point of the rule, and it is `info`: it is telling you the report can only cite line numbers. Lower `minPageRatio` or read past it.
 - **The plugin installs but the tool never appears.** Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced it; a wrong `main` makes the loader skip the entry silently.
-- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-emergency-plan@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-emergency-plan@<version> --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
 
 ## Security boundaries & known limitations
