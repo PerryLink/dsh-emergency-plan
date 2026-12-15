@@ -6,7 +6,7 @@
 
 # dsh-emergency-plan
 
-Versión actual `0.2.19`。
+Versión actual `0.2.20`。
 
 **Verifica elemento por elemento la completitud de un plan de emergencia y localiza cada diferencia por página o línea: la valoración queda en manos de quien revisa.**
 
