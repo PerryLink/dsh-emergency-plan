@@ -14,17 +14,17 @@
     "illustrative": true
   },
   {
-    "path": "docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png",
+    "path": "docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png",
     "kind": "tool-result-card",
     "alt": "dsh-emergency-plan real tool-result card: the emergency_plan call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the emergency_plan tool result from a fixture session built with the plugin's real output on the shipped sample (1 warn for the EP-001 missing 处置措施 element, 8 checks skipped). Not a mockup.",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.2 Web UI rendering the emergency_plan tool result from a fixture session built with the plugin's real output on the shipped sample (1 warn for the EP-001 missing 处置措施 element, 5 checks skipped). Not a mockup.",
     "real": true,
-    "dsh_version": "dsh-v0.3.0-rc.1",
-    "captured_at": "2026-12-13T12:00:37.683Z",
+    "dsh_version": "dsh-v0.3.0-rc.2",
+    "captured_at": "2026-12-14T16:21:32.441Z",
     "viewport": "1440x900",
-    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-e/toolview-emergency-plan-20261213/session.v4.jsonl",
-    "session_id": "toolview-emergency-plan-20261213",
-    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-c/scripts/capture-real-v2.mjs <token-url-file> toolview-emergency-plan-20261213 emergency_plan docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png capture-facts.json",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r4/sessions/toolview-emergency-plan-20261214/session.v4.jsonl",
+    "session_id": "toolview-emergency-plan-20261214",
+    "generation_command": "DSH_HOME=<isolated> node apps/cli/lib/bin.js web --no-open --port <p>  # then node fixtures-r4/capture-r4.mjs <token-url-file> toolview-emergency-plan-20261214 emergency_plan docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png fixtures-r4/facts/facts-emergency.json",
     "selectors": {
       "tool_card": "[data-tool=\"emergency_plan\"]",
       "card_state_ok": "[data-tool=\"emergency_plan\"][data-state=\"ok\"]",
@@ -38,10 +38,11 @@
       "card innerText contains \"emergency_plan\" and the absolute sample path",
       "output section is the tool's real render() Markdown report, starting with \"# dsh-emergency-plan 检查结果\"",
       "output contains \"统计：错误 0 · 提示 1 · 参考 0\", \"## 差异明细\" and \"### warn（1 条）\"",
-      "output contains \"`EP-001` 材料中未找到要素「处置措施」\" and the \"未执行的检查\" section naming EP-002…EP-009",
+      "output contains \"`EP-001` 材料中未找到要素「处置措施」\" and the \"未执行的检查\" section naming EP-002, EP-003, EP-006, EP-008 and EP-009",
       "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
     ],
-    "image_sha256": "7b8ba4a343807c61ddbd608b86e8426863eef81a6f3751df3349ece12a5c32b1",
-    "image_bytes": 107506
+    "image_sha256": "630526a8e758b249f7e9d18e6075b987e9723204809af5b034028ffaf18d85a0",
+    "image_bytes": 119452,
+    "image_dimensions": "1440x900"
   }
 ]

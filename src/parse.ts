@@ -58,22 +58,34 @@ function parseSection(raw: unknown, index: number): PlanSection {
   return section
 }
 
-/** Split pasted text on markdown headings, or treat each non-empty line as a heading. */
+/** Split pasted text on markdown headings, keeping each heading's body text. */
 function sectionsFromText(source: string): PlanSection[] {
   const lines = source.split(/\r?\n/)
-  const out: PlanSection[] = []
   const headingPattern = /^(#{1,6})\s+(.*)$/
-  let sawHeading = false
+  const headed: PlanSection[] = []
+  let current: PlanSection | undefined
+  let bodyLines: string[] = []
+  const flush = (): void => {
+    if (current === undefined) return
+    const body = bodyLines.join('\n').trim()
+    if (body !== '') current.body = body
+  }
   for (const line of lines) {
     const match = headingPattern.exec(line)
     if (match !== null) {
-      sawHeading = true
-      out.push({ title: (match[2] ?? '').trim(), level: (match[1] ?? '#').length })
+      flush()
+      current = { title: (match[2] ?? '').trim(), level: (match[1] ?? '#').length }
+      headed.push(current)
+      bodyLines = []
+      continue
     }
+    if (current !== undefined) bodyLines.push(line)
   }
-  if (sawHeading) return out.filter((section) => section.title !== '')
+  flush()
+  if (headed.length > 0) return headed.filter((section) => section.title !== '')
   // No markdown headings: treat short standalone lines as headings, which is what
   // a plain-text outline looks like.
+  const out: PlanSection[] = []
   for (const line of lines) {
     const trimmed = line.trim()
     if (trimmed === '' || trimmed.length > 40) continue

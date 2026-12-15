@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-emergency-plan: la llamada emergency_plan expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida real">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png" width="100%" alt="Tarjeta real del resultado de dsh-emergency-plan: la llamada emergency_plan expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida real">
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>emergency_plan</code> — la ruta absoluta del plan de muestra como entrada y el informe Markdown real de la herramienta como salida (el aviso EP-001 por el elemento 处置措施 ausente, más las 8 comprobaciones no ejecutadas). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
+<sub>Captura real (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): representación de la interfaz web del resultado de <code>emergency_plan</code> — la ruta absoluta del plan de muestra como entrada y el informe Markdown real de la herramienta como salida (el aviso EP-001 por el elemento 处置措施 ausente, más las 5 comprobaciones no ejecutadas). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-emergency-plan
 
@@ -12,7 +12,7 @@ Versión actual `0.2.19`。
 
 Un verificador de DeepSeek Harness para responsables de seguridad y redactores de planes: lee el árbol de secciones, los títulos, las páginas y el cuerpo de un plan, aplica un paquete de reglas versionado al tipo de plan declarado y señala qué falta, qué está vacío y dónde está.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -85,7 +85,7 @@ dsh plugin --profile <name> add dsh-emergency-plan
    ```sh
    node samples/quickstart/run.mjs
    # emergency_plan: 1 issue(s) — error 0, warn 1, info 0
-   # skipped: 8
+   # skipped: 5
    ```
 
    *Observado en `samples/quickstart/expected/result.json; samples/quickstart/run.mjs`*
@@ -143,7 +143,7 @@ Las listas de elementos viven en el paquete de reglas, no en el código, porque 
 
 *Observado en `dsh-emergency-plan/tests/fixtures/EP-001/EP-001-unsafe.json; dsh-emergency-plan/tests/fixtures/EP-001/cases.json; dsh-emergency-plan/rules/emergency-plan.yaml; dsh-emergency-plan/tests/index.test.ts`*
 
-El inicio rápido ejecuta el mismo fixture y devuelve un resumen: 1 `warn`, 0 `error` / `info` y 8 entradas en `skipped` (cada comprobación desactivada o sin configurar explica su motivo).
+El inicio rápido ejecuta el mismo fixture y devuelve un resumen: 1 `warn`, 0 `error` / `info` y 5 entradas en `skipped` (cada comprobación desactivada o sin configurar explica su motivo).
 
 ### Respuestas regla por regla
 
@@ -155,6 +155,8 @@ El inicio rápido ejecuta el mismo fixture y devuelve un resumen: 1 `warn`, 0 `e
 | Tras fusionar dos planes, el mismo título de elemento aparece dos veces. ¿Se detecta? | `EP-007` informa de un elemento exigido que aparece más de una vez y enumera todos los títulos que coincidieron con él. Ninguna cláusula lo dice expresamente —el paquete lo deduce de la unicidad del orden del índice—, por lo que queda limitado a `warn`, y el paquete pide confirmación humana, porque el duplicado suele venir de fusionar varios planes. Compara la lista de elementos que aplica, no todos los títulos repetidos del material. |
 | El informe muestra `EP-005` como `skipped`. ¿Por qué? ¿Es obligatorio numerar las páginas del plan? | `EP-005` solo puede comparar el orden de los elementos cuando al menos dos de ellos llevan `page` o `line`; si no, lo dice en `skipped` en lugar de suponer un orden. `EP-006` trata los números de página como información de localización: guarda silencio cuando la proporción de secciones con página alcanza `minPageRatio` (0,5 por defecto) y, por debajo de esa proporción, solo emite un aviso de nivel `info`. Ambas quedan limitadas a `info` —la expectativa de orden se deduce de un apéndice informativo, no del cuerpo de la norma— y un plan sin páginas nunca se informa como incumplimiento de una cláusula: el informe localiza por número de línea. |
 | ¿Por qué `EP-008` y `EP-009` aparecen en `skipped` en lugar de pasar? | Las dos esperan configuración. `EP-009` solo se ejecuta con `requireAttachments` en `true`, porque quien llama suele entregar el cuerpo del plan sin sus anexos y dar los anexos ausentes por faltantes sería engañoso; activada, busca los ocho elementos de anexo e informa de los que no encuentra. `EP-008` solo se ejecuta si hay `versionPatterns` configurados: con la lista vacía no dicta cómo debe escribirse el identificador de versión y, una vez configurada, solo comprueba si el marcador aparece en algún título de sección, nunca si el contenido de la revisión es correcto. |
+
+- **Los informes incluyen avisos de lectura** — la salida de la herramienta también trae un campo `warnings` (en la vista y en `reportJson`) con avisos no fatales al leer el material (columnas desconocidas, fechas y horas ilegibles, campos ausentes, etc.); es un arreglo vacío si no hay ninguno.
 
 ## Normas que sigue
 
@@ -332,7 +334,7 @@ Una función pura sobre un solo recorrido del árbol de secciones; el paquete ti
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un lote de planes use `ptc`, así el coste del esquema se paga una vez |
@@ -378,7 +380,7 @@ Estructura del directorio:
 | `samples/quickstart/` | muestra de inicio rápido y su salida esperada |
 | `cordis.patch.yml` | declaración de la fila del bundle |
 
-El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.2 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-14; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las imágenes del README las genera programáticamente [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el hero localizado y un SVG escrito a mano para la figura de estructura) y se pueden volver a ejecutar:
 

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-emergency-plan: a chamada emergency_plan expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png" width="100%" alt="Cartão real do resultado de dsh-emergency-plan: a chamada emergency_plan expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>emergency_plan</code> — o caminho absoluto do plano de amostra como entrada e o relatório Markdown real da ferramenta como saída (o aviso EP-001 pelo elemento 处置措施 ausente, mais as 8 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
+<sub>Captura real (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): renderização da interface web do resultado de <code>emergency_plan</code> — o caminho absoluto do plano de amostra como entrada e o relatório Markdown real da ferramenta como saída (o aviso EP-001 pelo elemento 处置措施 ausente, mais as 5 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-emergency-plan
 
@@ -12,7 +12,7 @@ Versão atual `0.2.19`。
 
 Um verificador do DeepSeek Harness para responsáveis de segurança e redatores de planos: lê a árvore de secções, os títulos, as páginas e o corpo de um plano, aplica um pacote de regras versionado ao tipo de plano declarado e mostra o que falta, o que está vazio e onde está.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -85,7 +85,7 @@ dsh plugin --profile <name> add dsh-emergency-plan
    ```sh
    node samples/quickstart/run.mjs
    # emergency_plan: 1 issue(s) — error 0, warn 1, info 0
-   # skipped: 8
+   # skipped: 5
    ```
 
    *Observado em `samples/quickstart/expected/result.json; samples/quickstart/run.mjs`*
@@ -143,7 +143,7 @@ As listas de elementos vivem no pacote de regras, não no código, porque mudam 
 
 *Observado em `dsh-emergency-plan/tests/fixtures/EP-001/EP-001-unsafe.json; dsh-emergency-plan/tests/fixtures/EP-001/cases.json; dsh-emergency-plan/rules/emergency-plan.yaml; dsh-emergency-plan/tests/index.test.ts`*
 
-O início rápido corre o mesmo fixture e devolve um resumo: 1 `warn`, 0 `error` / `info` e 8 entradas em `skipped` (cada verificação desativada ou não configurada explica o motivo).
+O início rápido corre o mesmo fixture e devolve um resumo: 1 `warn`, 0 `error` / `info` e 5 entradas em `skipped` (cada verificação desativada ou não configurada explica o motivo).
 
 ### Respostas regra a regra
 
@@ -155,6 +155,8 @@ O início rápido corre o mesmo fixture e devolve um resumo: 1 `warn`, 0 `error`
 | Depois de fundir dois planos, o mesmo título de elemento aparece duas vezes. Isso é detetado? | `EP-007` reporta um elemento exigido que aparece mais de uma vez e enumera todos os títulos que com ele coincidiram. Nenhuma cláusula o diz expressamente —o pacote deduz-o da unicidade da ordem do índice—, por isso fica limitado a `warn`, e o pacote pede confirmação humana, porque a duplicação costuma vir da fusão de vários planos. Compara a lista de elementos que aplica, não todos os títulos repetidos do material. |
 | O relatório mostra `EP-005` como `skipped`. Porquê? Numerar as páginas do plano é obrigatório? | `EP-005` só consegue comparar a ordem dos elementos quando pelo menos dois deles têm `page` ou `line`; caso contrário, di-lo em `skipped` em vez de presumir uma ordem. `EP-006` trata os números de página como informação de localização: fica em silêncio quando a proporção de secções com página atinge `minPageRatio` (0,5 por omissão) e, abaixo dessa proporção, emite apenas um aviso de nível `info`. Ambas ficam limitadas a `info` —a expectativa de ordem é deduzida de um anexo informativo, não do corpo da norma— e um plano sem páginas nunca é reportado como incumprimento de uma cláusula: o relatório localiza por número de linha. |
 | Porque é que `EP-008` e `EP-009` aparecem em `skipped` em vez de passar? | Ambas esperam configuração. `EP-009` só corre com `requireAttachments` em `true`, porque quem chama costuma entregar o corpo do plano sem os anexos e dar os anexos ausentes como faltas seria enganador; ativada, procura os oito elementos de anexo e reporta os que não encontra. `EP-008` só corre se houver `versionPatterns` configurados: com a lista vazia não dita como deve ser escrito o identificador de versão e, uma vez configurada, verifica apenas se o marcador aparece em algum título de secção, nunca se o conteúdo da revisão está correto. |
+
+- **Os relatórios trazem avisos de leitura** — a saída da ferramenta inclui também um campo `warnings` (na vista e em `reportJson`) com avisos não fatais ao ler o material (colunas desconhecidas, datas/horas ilegíveis, campos em falta, etc.); é um vetor vazio quando não há avisos.
 
 ## Normas que segue
 
@@ -332,7 +334,7 @@ Uma função pura sobre uma única passagem da árvore de secções; o pacote te
 
 | Superfície | Estado |
 |---|---|
-| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.3.0` e o host aplica-o desde 0.2.1 |
+| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` e o host aplica-o desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para um lote de planos use `ptc`, assim o custo do esquema é pago uma vez |
@@ -378,7 +380,7 @@ Estrutura do diretório:
 | `samples/quickstart/` | amostra de início rápido e saída esperada |
 | `cordis.patch.yml` | declaração da linha do bundle |
 
-O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.2 num `DSH_HOME` isolado e capturada com Playwright (2026-12-14; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para o hero localizado e um SVG escrito à mão para a figura de estrutura) e podem ser repetidas:
 

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="dsh-emergency-plan 真实工具结果卡片：DeepSeek Harness Web UI 中 emergency_plan 工具调用展开后的输入参数与真实输出报告">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png" width="100%" alt="dsh-emergency-plan 真实工具结果卡片：DeepSeek Harness Web UI 中 emergency_plan 工具调用展开后的输入参数与真实输出报告">
 
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>emergency_plan</code> 工具结果的真实渲染——输入为样例预案的绝对路径，输出为工具真实返回的 Markdown 核对报告（EP-001 缺「处置措施」的 warn 发现，另列 8 项未执行检查）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
+<sub>真实截图（2026-12-14，DSH <code>dsh-v0.3.0-rc.2</code>）：Web UI 对 <code>emergency_plan</code> 工具结果的真实渲染——输入为样例预案的绝对路径，输出为工具真实返回的 Markdown 核对报告（EP-001 缺「处置措施」的 warn 发现，另列 5 项未执行检查）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-emergency-plan
 
@@ -12,7 +12,7 @@
 
 面向安全管理员与预案编制人的 DeepSeek Harness 检查插件：读入一份预案的章节树、标题、页码与正文，按材料声明的预案类型套用版本化规则库，报出缺什么、哪里空、在哪儿。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.2`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -85,7 +85,7 @@ dsh plugin --profile <name> add dsh-emergency-plan
    ```sh
    node samples/quickstart/run.mjs
    # emergency_plan: 1 issue(s) — error 0, warn 1, info 0
-   # skipped: 8
+   # skipped: 5
    ```
 
    *Observed from `samples/quickstart/expected/result.json; samples/quickstart/run.mjs`*
@@ -143,7 +143,7 @@ dsh plugin --profile <name> add dsh-emergency-plan
 
 *Observed from `dsh-emergency-plan/tests/fixtures/EP-001/EP-001-unsafe.json; dsh-emergency-plan/tests/fixtures/EP-001/cases.json; dsh-emergency-plan/rules/emergency-plan.yaml; dsh-emergency-plan/tests/index.test.ts`*
 
-快速试跑同一份样例的汇总：1 条 `warn`、0 条 `error` / `info`，另有 8 条 `skipped`（未启用或未配置的检查逐条说明原因）。
+快速试跑同一份样例的汇总：1 条 `warn`、0 条 `error` / `info`，另有 5 条 `skipped`（未启用或未配置的检查逐条说明原因）。
 
 ### 按规则的详细回答
 
@@ -155,6 +155,8 @@ dsh plugin --profile <name> add dsh-emergency-plan
 | 合并两份预案后，同一个要素标题出现了两次，会被查出来吗？ | `EP-007` 会报出出现不止一次的必备要素，并列出匹配到它的各个标题。这件事没有明文条款可援引——规则库依据的是目次次序的唯一性，因而封顶 `warn`——且规则库要求人工确认，因为重复通常来自合并多份预案。它比对的只是它所适用的那份要素清单，不是材料里所有重复的标题。 |
 | 报告里 `EP-005` 显示 `skipped`，为什么？预案一定要标页码吗？ | `EP-005` 只有在至少两个要素带 `page` 或 `line` 时才能核对顺序，否则在 `skipped` 中说明原因，而不是凭空假定一个顺序。`EP-006` 把页码当作辅助定位信息：带页码的章节占比达到 `minPageRatio`（默认 0.5）时它不报差异，低于该比例时只作 `info` 级提示。两条都封顶 `info`——顺序要求由资料性附录推论而来，标准正文并无此规定——没有页码时也不会被表述为「不符合某条规定」，报告改按行号定位。 |
 | 为什么 `EP-008` 和 `EP-009` 出现在 `skipped` 里，而不是通过？ | 两条都在等配置。`EP-009` 只有把 `requireAttachments` 设为 `true` 才执行，因为调用方通常只给正文、不给附件，把「没给附件」当成缺项会误导；启用后它按八项附件条目查找，报出找不到的条目。`EP-008` 只有配置了 `versionPatterns` 才执行：列表为空时它不替使用方规定版本标识该写成什么样，配置后也只核对章节标题里是否出现配置的标识词，不判断修订内容是否正确。 |
+
+- **报告附带解析提示** —— 工具输出还包含 `warnings` 字段（ReportView 与 `reportJson` 均带），汇集材料读取阶段的非致命提示（未知列名、无法解析的时间戳、缺字段等）；没有提示时是空数组。
 
 ## 依据的标准
 
@@ -312,7 +314,7 @@ sections:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。`engines.dsh` 声明为 `>=0.2.1-0 <0.3.0`，自 0.2.1 起由宿主单独裁决 |
+| Harness | 对等范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。`engines.dsh` 声明为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`，自 0.2.1 起由宿主单独裁决 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验多份预案时建议 `ptc`，schema 成本只付一次 |
@@ -358,7 +360,7 @@ pnpm pack
 | `samples/quickstart/` | 试跑样例与期望输出 |
 | `cordis.patch.yml` | bundle 行声明 |
 
-README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.2 Web UI 渲染并用 Playwright 截图（2026-12-14；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画本地化 hero、手写 SVG 画结构图），可重复执行：
 

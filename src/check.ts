@@ -118,13 +118,17 @@ function findElement(sections: readonly PlanSection[], spec: ElementSpec): PlanS
   const titleOf = (section: PlanSection): string => normalizeHeading(section.title).title
   const wanted = spec.aliases.map((alias) => normalizeHeading(alias).title)
   for (const alias of wanted) {
+    if (alias === '') continue
     const exact = sections.find((section) => titleOf(section) === alias)
     if (exact !== undefined) return exact
   }
   for (const alias of wanted) {
+    if (alias === '') continue
     const contained = sections.find((section) => {
       const title = titleOf(section)
-      return title.includes(alias) || alias.includes(title)
+      // An empty normalized title (for example a heading that is only "1.") must
+      // not satisfy every element through alias.includes('').
+      return title !== '' && (title.includes(alias) || alias.includes(title))
     })
     if (contained !== undefined) return contained
   }
@@ -155,7 +159,7 @@ function findElement(sections: readonly PlanSection[], spec: ElementSpec): PlanS
  */
 function checkElements(context: RuleContext, ruleId: string, label: string): void {
   const declared = context.input.planType
-  const expected = ruleId === 'EP-001' ? undefined : ruleId === 'EP-002' ? 'comprehensive' : ruleId === 'EP-003' ? 'on-site' : 'special'
+  const expected = ruleId === 'EP-001' ? 'special' : ruleId === 'EP-002' ? 'comprehensive' : ruleId === 'EP-003' ? 'on-site' : 'special'
   if (expected !== undefined && declared !== undefined && declared !== expected) {
     context.skip(ruleId, `材料声明的预案类型为「${declared}」，不是${label}，本条不适用`)
     return
@@ -354,16 +358,16 @@ function checkAttachments(context: RuleContext): void {
   }
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  (context) => checkElements(context, 'EP-001', '专项应急预案'),
-  (context) => checkElements(context, 'EP-002', '综合应急预案'),
-  (context) => checkElements(context, 'EP-003', '现场处置方案'),
-  checkPlanTypeDeclared,
-  checkElementOrder,
-  checkSectionLocatable,
-  checkDuplicateElements,
-  checkVersionRecord,
-  checkAttachments,
+const CHECKERS: readonly { rules: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { rules: ['EP-001'], run: (context) => checkElements(context, 'EP-001', '专项应急预案') },
+  { rules: ['EP-002'], run: (context) => checkElements(context, 'EP-002', '综合应急预案') },
+  { rules: ['EP-003'], run: (context) => checkElements(context, 'EP-003', '现场处置方案') },
+  { rules: ['EP-004'], run: checkPlanTypeDeclared },
+  { rules: ['EP-005'], run: checkElementOrder },
+  { rules: ['EP-006'], run: checkSectionLocatable },
+  { rules: ['EP-007'], run: checkDuplicateElements },
+  { rules: ['EP-008'], run: checkVersionRecord },
+  { rules: ['EP-009'], run: checkAttachments },
 ]
 
 /**
@@ -392,7 +396,19 @@ export function runCheck(input: PlanInput, ruleset: Ruleset, options: CheckOptio
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  const active = (ruleId: string): boolean => !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
+  const rawAdd = context.add
+  context.add = (ruleId, locator, found, expected, fix) => {
+    if (active(ruleId)) rawAdd(ruleId, locator, found, expected, fix)
+  }
+  const rawSkip = context.skip
+  context.skip = (ruleId, reason) => {
+    if (active(ruleId)) rawSkip(ruleId, reason)
+  }
+  for (const checker of CHECKERS) {
+    if (!checker.rules.some(active)) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -402,11 +418,6 @@ export function runCheck(input: PlanInput, ruleset: Ruleset, options: CheckOptio
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -425,5 +436,6 @@ export function runCheck(input: PlanInput, ruleset: Ruleset, options: CheckOptio
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    warnings: input.warnings,
   })
 }

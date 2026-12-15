@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png" width="100%" alt="dsh-emergency-plan real tool-result card: the emergency_plan call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png" width="100%" alt="dsh-emergency-plan real tool-result card: the emergency_plan call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
 
-<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>emergency_plan</code> tool result — the absolute path of the sample plan as input and the tool's genuine Markdown check report as output (the EP-001 warn for the missing 处置措施 element, plus the 8 checks that were not run). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
+<sub>Real screenshot (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): the Web UI rendering of the <code>emergency_plan</code> tool result — the absolute path of the sample plan as input and the tool's genuine Markdown check report as output (the EP-001 warn for the missing 处置措施 element, plus the 5 checks that were not run). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-emergency-plan
 
@@ -12,7 +12,7 @@ Current version `0.2.19`.
 
 A DeepSeek Harness checker for safety managers and plan writers: it reads one plan's section tree, headings, page numbers and body text, applies a versioned rule pack for the plan type the material declares, and reports what is missing, what is empty, and where it sits.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -85,7 +85,7 @@ dsh plugin --profile <name> add dsh-emergency-plan
    ```sh
    node samples/quickstart/run.mjs
    # emergency_plan: 1 issue(s) — error 0, warn 1, info 0
-   # skipped: 8
+   # skipped: 5
    ```
 
    *Observed from `samples/quickstart/expected/result.json; samples/quickstart/run.mjs`*
@@ -143,7 +143,7 @@ The element lists live in the rule pack, not in the code, because they change wi
 
 *Observed from `dsh-emergency-plan/tests/fixtures/EP-001/EP-001-unsafe.json; dsh-emergency-plan/tests/fixtures/EP-001/cases.json; dsh-emergency-plan/rules/emergency-plan.yaml; dsh-emergency-plan/tests/index.test.ts`*
 
-The quickstart runs the same fixture and reports a summary: 1 `warn`, 0 `error` / `info`, and 8 entries in `skipped` (each disabled or unconfigured check states its reason).
+The quickstart runs the same fixture and reports a summary: 1 `warn`, 0 `error` / `info`, and 5 entries in `skipped` (each disabled or unconfigured check states its reason).
 
 ### Rule-by-rule answers
 
@@ -155,6 +155,8 @@ The quickstart runs the same fixture and reports a summary: 1 `warn`, 0 `error` 
 | We merged two plans and now the same element heading appears twice. Is that caught? | `EP-007` reports a required element that appears more than once and lists every heading that matched it. No clause states this outright — the pack derives it from the uniqueness of the table-of-contents order — so it is capped at `warn`, and the pack asks for human confirmation, because a duplicate usually comes from merging several plans. It compares the element list it applies, not every repeated heading in the material. |
 | The report shows `EP-005` as `skipped`. Why — and must a plan carry page numbers? | `EP-005` can compare element order only when at least two elements carry a `page` or a `line`; without them it says so in `skipped` rather than assuming an order. `EP-006` treats page numbers as locating information: it stays quiet once the share of sections carrying a page reaches `minPageRatio` (0.5 by default) and, below that share, only raises an `info` finding. Both are capped at `info` — the order expectation is drawn from an informative appendix, not the standard's body — and a plan without page numbers is never reported as a breach of a clause: the report locates by line number instead. |
 | Why do `EP-008` and `EP-009` appear under `skipped` instead of passing? | Both wait for configuration. `EP-009` runs only when `requireAttachments` is set to `true`, because a caller usually supplies the plan body without its attachments and reporting those as missing would be misleading; enabled, it looks for the eight attachment items and reports the ones it cannot find. `EP-008` runs only when `versionPatterns` are configured: with the list empty it does not dictate what a version marker should look like, and once configured it checks only whether the configured marker appears in a section heading — never whether the revision content is correct. |
+
+- **Reports include parser warnings** — the tool output also carries a `warnings` field (in both the ReportView and `reportJson`) collecting non-fatal notes from reading the material (unknown columns, unparseable timestamps, missing fields, and so on); it is an empty array when there are none.
 
 ## Standards it follows
 
@@ -340,7 +342,7 @@ A pure function over one pass of the section tree; the pack has 9 rules, with no
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a batch of plans use `ptc`, so the schema cost is paid once |
@@ -386,7 +388,7 @@ Directory layout:
 | `samples/quickstart/` | the quickstart sample and its expected output |
 | `cordis.patch.yml` | bundle row declaration |
 
-The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.2 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-14; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the localized hero, a hand-written SVG for the structure figure) and are safe to re-run:
 
