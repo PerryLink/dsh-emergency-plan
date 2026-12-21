@@ -6,7 +6,7 @@
 
 # dsh-emergency-plan
 
-Current version `0.2.22`.
+Current version `0.2.23`.
 
 **Check an emergency plan's element completeness clause by clause, and locate every difference by page or line — the judgement stays with the reviewer.**
 
