@@ -1,3 +1,5 @@
+> **P0 法规时效预警（2026-05-01）** — 涉危化品应急预案条款须对齐 2026-05-01 施行的《中华人民共和国危险化学品安全法》（主席令第 64 号），原旧条例已废止。
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-emergency-plan/main/docs/assets/dsh-emergency-plan-tool-card-2026-12-14.png" width="100%" alt="dsh-emergency-plan 真实工具结果卡片：DeepSeek Harness Web UI 中 emergency_plan 工具调用展开后的输入参数与真实输出报告">
