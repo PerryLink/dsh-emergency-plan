@@ -1,6 +1,6 @@
 {
   "name": "dsh-emergency-plan",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "应急预案要素齐备性与条款级页码定位插件：依据 GB/T 29639-2020 与应急预案管理办法核对三类预案要素并定位差异。",
   "type": "module",
   "main": "lib/index.mjs",
