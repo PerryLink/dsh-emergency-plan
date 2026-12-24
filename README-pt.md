@@ -5,7 +5,7 @@
 [中文](README.md) | [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Plugin local offline somente leitura
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Plugin local offline somente leitura
 <!-- automd:compat -->
 
 > **Alerta regulatório P0 (2026-05-01)**: Cláusulas de planos de emergência para produtos químicos perigosos devem se alinhar à *Lei de Segurança de Produtos Químicos Perigosos da RPC* (Ordem Presidencial nº 64), vigente desde 1º de maio de 2026; o regulamento anterior foi revogado.
@@ -104,7 +104,7 @@ Consulte [docs/configuration.md](docs/configuration.md) para opções por regra 
 
 ## Compatibilidade
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25` (ESM puro)
 - **Normas de referência**: GB/T 29639-2020 e Ordem SAWS nº 88 (alterada pela Ordem MEM nº 2)
 
