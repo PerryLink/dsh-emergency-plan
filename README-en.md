@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
 <!-- automd:compat -->
 
 > **P0 Regulatory Freshness Alert (2026-05-01)**: Hazardous-chemical emergency plan clauses must align with the *Hazardous Chemicals Safety Law of the PRC* (Presidential Order No. 64), effective May 1, 2026; the former regulations are repealed.
@@ -104,7 +104,7 @@ See [docs/configuration.md](docs/configuration.md) for rule-level options (`elem
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25` (pure ESM)
 - **Reference Standards**: GB/T 29639-2020 and *Measures for the Administration of Production Safety Accident Emergency Plans* (SAWS Order No. 88, amended by MEM Order No. 2)
 
