@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 > **P0 法规时效预警（2026-05-01）**：涉危化品应急预案条款须对齐 2026-05-01 施行的《中华人民共和国危险化学品安全法》（主席令第 64 号），原旧条例已废止。
@@ -62,6 +62,11 @@ node samples/quickstart/run.mjs
 请用 emergency_plan 核对 samples/quickstart/input/EP-001-unsafe.json 这份应急预案的要素齐备性。
 ```
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **按预案类型核对现行 2020 版要素清单**：`EP-001` 核对专项应急预案 7.1–7.4 要素、`EP-002` 核对综合应急预案 6.1–6.5 五个一级要素（已彻底弃用废止的 2013 版“八要素”与“编制目的”）、`EP-003` 核对现场处置方案 8.1–8.4 要素；仅有标题而无正文的章节同样按空项报出。
@@ -111,7 +116,7 @@ node samples/quickstart/run.mjs
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（纯 ESM 模块）
 - **参考标准**：GB/T 29639-2020《生产经营单位生产安全事故应急预案编制导则》、《生产安全事故应急预案管理办法》（国家安全生产监督管理总局令第 88 号，应急管理部令第 2 号修正）
 
