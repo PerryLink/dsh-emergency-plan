@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Emergency plan element check",
-    "description": "Check an emergency plan's element completeness clause by clause, and locate every difference by page or line — the judgement stays with the reviewer."
+    "description": "Check an emergency plan's element completeness clause by clause, and locate every difference by page or line — the judgement stays with the reviewer.",
+    "detail": "docs/MARKET-en.md"
   }
 }
